@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADNSU | 5G, Digital Twin və AIoT Monitorinq</title>
+<script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+<style>
+  :root { --bg:#090e1a; --card:#0f172a; --card2:#1e293b; --purple:#7c3aed; --cyan:#38bdf8; --red:#ef4444; --green:#10b981; --text:#f8fafc; --muted:#94a3b8; }
+  * { box-sizing:border-box; font-family:'Segoe UI',system-ui,sans-serif; }
+  body { margin:0; background:var(--bg); color:var(--text); }
+  header { background:#050811; border-bottom:3px solid var(--purple); padding:16px 28px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; }
+  header h1 { margin:0; font-size:20px; }
+  header p { margin:4px 0 0; font-size:13px; color:var(--muted); }
+  .badge { background:rgba(124,58,237,0.2); color:#c4b5fd; border:1px solid var(--purple); padding:6px 12px; border-radius:999px; font-size:12px; font-weight:700; }
+  .container { max-width:1280px; margin:20px auto; padding:0 20px; }
+  .warn { background:rgba(239,68,68,0.22); border:1px solid var(--red); padding:11px 16px; border-radius:10px; color:#fecaca; font-weight:700; margin-bottom:14px; display:none; }
+  .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:16px; }
+  @media (max-width:760px){ .kpis{grid-template-columns:repeat(2,1fr);} }
+  .kpi { background:var(--card2); border-radius:12px; padding:14px; border-left:4px solid var(--purple); }
+  .kpi .val { font-size:23px; font-weight:800; }
+  .kpi .lbl { font-size:12px; color:var(--muted); margin-top:4px; }
+  .grid-2 { display:grid; grid-template-columns:1fr 1.45fr; gap:18px; }
+  @media (max-width:900px){ .grid-2{grid-template-columns:1fr;} }
+  .card { background:var(--card); border:1px solid #334155; border-radius:14px; padding:18px; }
+  .card h2 { margin:0 0 10px; font-size:17px; color:var(--cyan); }
+  label { display:block; font-size:13px; color:var(--muted); margin:8px 0 4px; }
+  input { background:#050811; color:#fff; border:1px solid #334155; border-radius:8px; padding:8px 10px; width:100%; font-size:13px; }
+  .btn { background:var(--purple); color:#fff; border:none; padding:10px 16px; border-radius:8px; font-weight:700; cursor:pointer; font-size:13px; }
+  .btn-sec { background:var(--card2); color:#fff; border:1px solid #475569; padding:9px 14px; border-radius:8px; font-weight:600; cursor:pointer; font-size:13px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>5G, Digital Twin və AIoT: Sənaye Turbini Proqnozlaşdırıcı Təmir</h1>
+    <p>ADNSU • Qrup: 685.23 • Tələbə: Murad Rüstəmov • Fənn: Əşyaların İnterneti (IoT)</p>
+  </div>
+  <span class="badge">5G Ultra-Low Latency + AIoT</span>
+</header>
+
+<div class="container">
+  <div id="m-warn" class="warn">⚠️ DİQQƏT: Nasazlıq ehtimalı kritik həddi keçdi! Planlı texniki xidmət tələb olunur.</div>
+  <div class="kpis">
+    <div class="kpi"><div class="val" id="k-prob">-</div><div class="lbl">Cari Nasazlıq Ehtimalı</div></div>
+    <div class="kpi" style="border-color:var(--cyan)"><div class="val" id="k-rul">-</div><div class="lbl">Qalan Təhlükəsiz Dövr</div></div>
+    <div class="kpi" style="border-color:var(--green)"><div class="val" id="k-5g">-</div><div class="lbl">5G vs 4G Gecikmə</div></div>
+    <div class="kpi" style="border-color:#f59e0b"><div class="val" id="k-spd">-</div><div class="lbl">5G Sürət Üstünlüyü</div></div>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <h2>Rəqəmsal Əkiz (Digital Twin) Parametrləri</h2>
+      <label>İşləmə Dövrü (Saat): <b id="c-lbl">200</b></label>
+      <input type="range" id="cycles" min="60" max="350" value="200" oninput="document.getElementById('c-lbl').innerText=this.value">
+      <label>Turbin Temperaturu (°C): <b id="t-lbl">82</b></label>
+      <input type="range" id="temp" min="55" max="115" value="82" oninput="document.getElementById('t-lbl').innerText=this.value">
+      <label>Vibrasiya (mm/s): <b id="v-lbl">4.5</b></label>
+      <input type="range" id="vib" min="1.0" max="9.0" step="0.2" value="4.5" oninput="document.getElementById('v-lbl').innerText=this.value">
+      <label>Xəbərdarlıq Həddi (%): <b id="a-lbl">70</b></label>
+      <input type="range" id="aprob" min="40" max="90" value="70" oninput="document.getElementById('a-lbl').innerText=this.value">
+      <div style="display:flex;gap:10px;margin-top:14px">
+        <button class="btn" style="flex:1" onclick="runTwin()">AIoT Proqnozu Hesabla</button>
+        <button class="btn-sec" onclick="exportCSV()">CSV İxrac</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>AIoT Nasazlıq Ehtimalı Əyrisi</h2>
+      <div id="twin-chart" style="height:360px"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+async function runTwin() {
+  const payload = {
+    cycles: +document.getElementById('cycles').value,
+    temp: +document.getElementById('temp').value,
+    vibration: +document.getElementById('vib').value,
+    alert_prob: +document.getElementById('aprob').value
+  };
+  const res = await fetch('/api/twin', {
+    method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)
+  }).then(r=>r.json());
+
+  document.getElementById('k-prob').innerText = res.cur_prob + '%';
+  document.getElementById('k-rul').innerText = res.rul_cycles + ' dövr';
+  document.getElementById('k-5g').innerText = `${res.lat_5g}ms vs ${res.lat_4g}ms`;
+  document.getElementById('k-spd').innerText = res.speedup + 'x daha tez';
+  document.getElementById('m-warn').style.display = res.needs_maint ? 'block' : 'none';
+
+  Plotly.newPlot('twin-chart', [
+    {x: res.cycles, y: res.prob, mode:'lines', name:'Nasazlıq Ehtimalı (%)', line:{color:'#38bdf8', width:3}},
+    {x: [res.cycles[0], res.cycles[res.cycles.length-1]], y: [res.alert_prob, res.alert_prob], mode:'lines', name:'Kritik Hədd', line:{color:'#ef4444', dash:'dash', width:2}}
+  ], {
+    title:{text:'Turbinin Rəqəmsal Əkizi — Nasazlıq Proqnozu', font:{color:'#f8fafc'}},
+    xaxis:{title:'İşləmə Dövrü'}, yaxis:{title:'Ehtimal (%)', range:[0,105]},
+    paper_bgcolor:'#0f172a', plot_bgcolor:'#090e1a', font:{color:'#cbd5e1'},
+    margin:{t:42, l:50, r:15, b:45}
+  }, {responsive:true});
+}
+
+async function exportCSV() {
+  const payload = { cycles:+document.getElementById('cycles').value, temp:+document.getElementById('temp').value, vibration:+document.getElementById('vib').value };
+  const resp = await fetch('/api/export.csv', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)});
+  const blob = await resp.blob();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'digital_twin_aiot_hesabat.csv'; a.click();
+}
+runTwin();
+</script>
+</body>
+</html>
