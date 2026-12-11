@@ -3,129 +3,208 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ADNSU | 5G, Digital Twin və AIoT Monitorinq</title>
+<title>ADNSU | 5G, Digital Twin və AIoT Canlı Simulyator</title>
 <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
 <style>
-  :root { --bg:#090e1a; --card:#0f172a; --card2:#1e293b; --purple:#7c3aed; --cyan:#38bdf8; --red:#ef4444; --green:#10b981; --text:#f8fafc; --muted:#94a3b8; }
+  :root { --bg:#070b14; --card:#0f172a; --card2:#1e293b; --purple:#7c3aed; --cyan:#38bdf8; --red:#ef4444; --green:#10b981; --amber:#f59e0b; --text:#f8fafc; --muted:#94a3b8; }
   * { box-sizing:border-box; font-family:'Segoe UI',system-ui,sans-serif; }
   body { margin:0; background:var(--bg); color:var(--text); }
-  header { background:#050811; border-bottom:3px solid var(--purple); padding:14px 28px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; }
-  header h1 { margin:0; font-size:20px; }
-  header p { margin:4px 0 0; font-size:13px; color:var(--muted); }
-  .badge { background:rgba(124,58,237,0.2); color:#c4b5fd; border:1px solid var(--purple); padding:6px 12px; border-radius:999px; font-size:12px; font-weight:700; }
-  .container { max-width:1280px; margin:18px auto; padding:0 20px; }
-  .story-bar { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:14px; }
-  @media (max-width:850px){ .story-bar{grid-template-columns:1fr 1fr;} }
-  .step-box { background:var(--card); border:1px solid #334155; border-top:3px solid var(--cyan); border-radius:10px; padding:10px 12px; font-size:12.5px; line-height:1.45; color:#e2e8f0; }
-  .warn { background:rgba(239,68,68,0.22); border:1px solid var(--red); padding:10px 16px; border-radius:10px; color:#fecaca; font-weight:700; margin-bottom:12px; display:none; }
-  .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:14px; }
-  @media (max-width:760px){ .kpis{grid-template-columns:repeat(2,1fr);} }
-  .kpi { background:var(--card2); border-radius:12px; padding:12px 14px; border-left:4px solid var(--purple); }
-  .kpi .val { font-size:22px; font-weight:800; }
-  .kpi .lbl { font-size:12px; color:var(--muted); margin-top:3px; }
-  .grid-2 { display:grid; grid-template-columns:1fr 1.45fr; gap:16px; }
-  @media (max-width:900px){ .grid-2{grid-template-columns:1fr;} }
-  .card { background:var(--card); border:1px solid #334155; border-radius:14px; padding:16px; }
-  .card h2 { margin:0 0 10px; font-size:16px; color:var(--cyan); }
-  .presets { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
-  .pbtn { background:var(--card2); color:var(--text); border:1px solid #475569; padding:6px 10px; border-radius:8px; cursor:pointer; font-size:12px; font-weight:600; }
-  .pbtn.active { background:var(--purple); color:#fff; border-color:var(--purple); }
-  label { display:block; font-size:12.5px; color:var(--muted); margin:8px 0 3px; }
-  input { background:#050811; color:#fff; border:1px solid #334155; border-radius:8px; padding:7px 10px; width:100%; font-size:13px; }
-  .btn { background:var(--purple); color:#fff; border:none; padding:10px 14px; border-radius:8px; font-weight:700; cursor:pointer; font-size:13px; }
-  .btn-sec { background:var(--card2); color:#fff; border:1px solid #475569; padding:9px 14px; border-radius:8px; font-weight:600; cursor:pointer; font-size:13px; }
+  header { background:#04070e; border-bottom:3px solid var(--purple); padding:12px 26px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; }
+  header h1 { margin:0; font-size:19px; }
+  header p { margin:3px 0 0; font-size:12.5px; color:var(--muted); }
+  .badge { background:rgba(16,185,129,0.16); color:var(--green); border:1px solid var(--green); padding:5px 12px; border-radius:999px; font-size:12px; font-weight:700; }
+  .container { max-width:1300px; margin:14px auto; padding:0 18px; }
+  .story-bar { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:12px; }
+  @media (max-width:860px){ .story-bar{grid-template-columns:1fr 1fr;} }
+  .step-box { background:var(--card); border:1px solid #334155; border-top:3px solid var(--cyan); border-radius:10px; padding:9px 11px; font-size:12px; line-height:1.4; color:#e2e8f0; }
+  .warn { background:rgba(239,68,68,0.25); border:1px solid var(--red); padding:10px 15px; border-radius:10px; color:#fecaca; font-weight:800; margin-bottom:12px; display:none; }
+  .controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; background:var(--card); border:1px solid #334155; border-radius:12px; padding:10px 14px; margin-bottom:12px; }
+  .btn { background:var(--purple); color:#fff; border:none; padding:8px 14px; border-radius:8px; font-weight:700; cursor:pointer; font-size:12.5px; }
+  .btn-go { background:var(--green); color:#04100b; }
+  .btn-warn { background:var(--red); color:#fff; }
+  .btn-sec { background:var(--card2); color:#fff; border:1px solid #475569; padding:8px 12px; border-radius:8px; font-weight:600; cursor:pointer; font-size:12.5px; }
+  .kpis { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin-bottom:12px; }
+  @media (max-width:860px){ .kpis{grid-template-columns:repeat(2,1fr);} }
+  .kpi { background:var(--card2); border-radius:10px; padding:10px 12px; border-left:4px solid var(--purple); }
+  .kpi .val { font-size:20px; font-weight:800; }
+  .kpi .lbl { font-size:11.5px; color:var(--muted); margin-top:2px; }
+  .grid-main { display:grid; grid-template-columns:1.05fr 1.35fr; gap:14px; }
+  @media (max-width:920px){ .grid-main{grid-template-columns:1fr;} }
+  .card { background:var(--card); border:1px solid #334155; border-radius:14px; padding:14px; }
+  .card h2 { margin:0 0 8px; font-size:15.5px; color:var(--cyan); }
+  canvas { width:100%; height:265px; background:#050811; border-radius:10px; border:1px solid #1e293b; display:block; }
+  .sliders { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-top:10px; }
+  label { display:block; font-size:12px; color:var(--muted); margin-bottom:2px; }
+  input[type=range] { width:100%; }
 </style>
 </head>
 <body>
 <header>
   <div>
-    <h1>5G, Digital Twin və AIoT: Sənaye Turbini Proqnozlaşdırıcı Təmir</h1>
+    <h1>5G, Digital Twin və AIoT: Real-Vaxt Turbin Simulyatoru</h1>
     <p>ADNSU • Qrup: 685.23 • Tələbə: Murad Rüstəmov • Fənn: Əşyaların İnterneti (IoT)</p>
   </div>
-  <span class="badge">Addım-Addım Rəqəmsal Əkiz</span>
+  <span class="badge" id="sim-badge">● CANLI SİMULYASİYA AKTİVDİR</span>
 </header>
 
 <div class="container">
   <div class="story-bar" id="story-bar"></div>
-  <div id="m-warn" class="warn">⚠️ DİQQƏT: Nasazlıq ehtimalı kritik həddi keçdi! Qəzadan əvvəl planlı texniki xidmət tələb olunur.</div>
-  <div class="kpis">
-    <div class="kpi"><div class="val" id="k-prob">-</div><div class="lbl">Cari Nasazlıq Ehtimalı</div></div>
-    <div class="kpi" style="border-color:var(--cyan)"><div class="val" id="k-rul">-</div><div class="lbl">Qalan Təhlükəsiz Dövr</div></div>
-    <div class="kpi" style="border-color:var(--green)"><div class="val" id="k-5g">-</div><div class="lbl">5G vs 4G Gecikmə</div></div>
-    <div class="kpi" style="border-color:#f59e0b"><div class="val" id="k-spd">-</div><div class="lbl">5G Sürət Üstünlüyü</div></div>
+  <div id="m-warn" class="warn">🚨 TƏCİLİ AIoT XƏBƏRDARLIĞI: Turbində nasazlıq riski kritik həddi keçdi! Təmir və ya Soyutma düyməsini sıxın.</div>
+
+  <div class="controls">
+    <button class="btn btn-go" id="toggle-btn" onclick="toggleSim()">⏸ Dayandır</button>
+    <button class="btn-sec" onclick="resetSim()">↺ Sıfırla</button>
+    <button class="btn btn-warn" onclick="injectFault()">⚡ Nasazlıq / Vibrasiya Yarat</button>
+    <button class="btn" style="background:#0284c7" onclick="repairTurbine()">🔧 Soyutma & Təmir Et</button>
+    <button class="btn-sec" onclick="exportCSV()">⬇ CSV Jurnal</button>
+    <span style="margin-left:auto;font-size:12.5px;color:var(--muted)">Simulyasiya Dövrü: <b id="c-top" style="color:var(--cyan)">120</b></span>
   </div>
-  <div class="grid-2">
+
+  <div class="kpis">
+    <div class="kpi"><div class="val" id="k-temp">-</div><div class="lbl">Turbin İstiliyi</div></div>
+    <div class="kpi" style="border-color:var(--amber)"><div class="val" id="k-vib">-</div><div class="lbl">Vibrasiya (mm/s)</div></div>
+    <div class="kpi" style="border-color:var(--red)"><div class="val" id="k-prob">-</div><div class="lbl">Nasazlıq Ehtimalı</div></div>
+    <div class="kpi" style="border-color:var(--green)"><div class="val" id="k-5g">-</div><div class="lbl">5G vs 4G Gecikmə</div></div>
+    <div class="kpi" style="border-color:var(--cyan)"><div class="val" id="k-rul">-</div><div class="lbl">Qalan Təhlükəsiz Dövr</div></div>
+  </div>
+
+  <div class="grid-main">
     <div class="card">
-      <h2>Addım 1: Turbin Ssenarisi və Parametrləri</h2>
-      <div class="presets">
-        <button class="pbtn" onclick="setMode(120, 68, 2.5, this)">Sağlam Turbin</button>
-        <button class="pbtn active" onclick="setMode(200, 82, 4.5, this)">Aşınma Başlanğıcı</button>
-        <button class="pbtn" onclick="setMode(280, 98, 7.2, this)">Kritik Vibrasiya</button>
-      </div>
-      <label>İşləmə Dövrü (Saat): <b id="c-lbl">200</b></label>
-      <input type="range" id="cycles" min="60" max="350" value="200" oninput="document.getElementById('c-lbl').innerText=this.value">
-      <label>Turbin Temperaturu (°C): <b id="t-lbl">82</b></label>
-      <input type="range" id="temp" min="55" max="115" value="82" oninput="document.getElementById('t-lbl').innerText=this.value">
-      <label>Vibrasiya (mm/s): <b id="v-lbl">4.5</b></label>
-      <input type="range" id="vib" min="1.0" max="9.0" step="0.2" value="4.5" oninput="document.getElementById('v-lbl').innerText=this.value">
-      <label>Xəbərdarlıq Həddi (%): <b id="a-lbl">70</b></label>
-      <input type="range" id="aprob" min="40" max="90" value="70" oninput="document.getElementById('a-lbl').innerText=this.value">
-      <div style="display:flex;gap:10px;margin-top:12px">
-        <button class="btn" style="flex:1" onclick="runTwin()">AIoT Proqnozu Hesabla</button>
-        <button class="btn-sec" onclick="exportCSV()">CSV İxrac</button>
+      <h2>Canlı Rəqəmsal Əkiz (Turbin + 5G Paket Axını)</h2>
+      <canvas id="twinCanvas" width="560" height="270"></canvas>
+      <div class="sliders">
+        <div><label>İstilik (°C): <b id="l-t">76</b></label><input type="range" id="s-t" min="55" max="115" value="76" oninput="temp=+this.value;document.getElementById('l-t').innerText=this.value"></div>
+        <div><label>Vibrasiya: <b id="l-v">3.2</b></label><input type="range" id="s-v" min="1" max="9" step="0.2" value="3.2" oninput="vib=+this.value;document.getElementById('l-v').innerText=this.value"></div>
+        <div><label>Kritik Hədd: <b id="l-a">70</b>%</label><input type="range" id="s-a" min="45" max="90" value="70" oninput="alertLim=+this.value;document.getElementById('l-a').innerText=this.value"></div>
       </div>
     </div>
     <div class="card">
-      <h2>AIoT Nasazlıq Ehtimalı Əyrisi</h2>
-      <div id="twin-chart" style="height:345px"></div>
+      <h2>Real-Vaxt AIoT Nasazlıq Ehtimalı Qrafiki</h2>
+      <div id="live-chart" style="height:310px"></div>
     </div>
   </div>
 </div>
 
 <script>
-function setMode(c, t, v, btn) {
-  document.querySelectorAll('.pbtn').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  document.getElementById('cycles').value = c; document.getElementById('c-lbl').innerText = c;
-  document.getElementById('temp').value = t; document.getElementById('t-lbl').innerText = t;
-  document.getElementById('vib').value = v; document.getElementById('v-lbl').innerText = v;
-  runTwin();
+let running = true, cycle = 120, temp = 76, vib = 3.2, alertLim = 70;
+let historyData = [], angle = 0, pktX = 0;
+
+function toggleSim() {
+  running = !running;
+  document.getElementById('toggle-btn').innerText = running ? '⏸ Dayandır' : '▶ Davam Et';
+  document.getElementById('sim-badge').innerText = running ? '● CANLI SİMULYASİYA AKTİVDİR' : '⏸ DAYANDIRILIB';
 }
-async function runTwin() {
-  const payload = {
-    cycles: +document.getElementById('cycles').value,
-    temp: +document.getElementById('temp').value,
-    vibration: +document.getElementById('vib').value,
-    alert_prob: +document.getElementById('aprob').value
-  };
+function resetSim() {
+  cycle = 80; temp = 68; vib = 2.4; historyData = [];
+  syncSliders(); stepBackend();
+}
+function injectFault() {
+  temp = Math.min(112, temp + 18); vib = Math.min(8.8, +(vib + 2.8).toFixed(1));
+  syncSliders(); stepBackend();
+}
+function repairTurbine() {
+  temp = 66; vib = 2.0;
+  syncSliders(); stepBackend();
+}
+function syncSliders() {
+  document.getElementById('s-t').value = temp; document.getElementById('l-t').innerText = temp.toFixed(0);
+  document.getElementById('s-v').value = vib; document.getElementById('l-v').innerText = vib.toFixed(1);
+}
+
+async function stepBackend() {
   const res = await fetch('/api/twin', {
-    method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({cycles: cycle, temp, vibration: vib, alert_prob: alertLim})
   }).then(r=>r.json());
 
+  document.getElementById('c-top').innerText = res.cycle;
   document.getElementById('story-bar').innerHTML = res.story_steps.map(s=>`<div class="step-box">${s}</div>`).join('');
+  document.getElementById('k-temp').innerText = res.temp + ' °C';
+  document.getElementById('k-vib').innerText = res.vibration + ' mm/s';
   document.getElementById('k-prob').innerText = res.cur_prob + '%';
+  document.getElementById('k-5g').innerText = `${res.lat_5g} vs ${res.lat_4g} ms`;
   document.getElementById('k-rul').innerText = res.rul_cycles + ' dövr';
-  document.getElementById('k-5g').innerText = `${res.lat_5g}ms vs ${res.lat_4g}ms`;
-  document.getElementById('k-spd').innerText = res.speedup + 'x daha tez';
   document.getElementById('m-warn').style.display = res.needs_maint ? 'block' : 'none';
 
-  Plotly.newPlot('twin-chart', [
-    {x: res.cycles, y: res.prob, mode:'lines', name:'Nasazlıq Ehtimalı (%)', line:{color:'#38bdf8', width:3}},
-    {x: [res.cycles[0], res.cycles[res.cycles.length-1]], y: [res.alert_prob, res.alert_prob], mode:'lines', name:'Kritik Hədd', line:{color:'#ef4444', dash:'dash', width:2}}
+  historyData.push({cycle: res.cycle, temp: res.temp, vib: res.vibration, prob: res.cur_prob, lat5g: res.lat_5g});
+  if (historyData.length > 40) historyData.shift();
+
+  Plotly.newPlot('live-chart', [
+    {x: historyData.map(d=>d.cycle), y: historyData.map(d=>d.prob), mode:'lines+markers', name:'Nasazlıq Ehtimalı (%)', line:{color: res.needs_maint ? '#ef4444' : '#38bdf8', width:3}},
+    {x: [historyData[0].cycle, historyData[historyData.length-1].cycle], y: [alertLim, alertLim], mode:'lines', name:'Kritik Hədd', line:{color:'#f59e0b', dash:'dash', width:2}}
   ], {
-    title:{text:'Turbinin Rəqəmsal Əkizi — Nasazlıq Proqnozu', font:{color:'#f8fafc'}},
-    xaxis:{title:'İşləmə Dövrü'}, yaxis:{title:'Ehtimal (%)', range:[0,105]},
-    paper_bgcolor:'#0f172a', plot_bgcolor:'#090e1a', font:{color:'#cbd5e1'},
-    margin:{t:42, l:50, r:15, b:45}
+    xaxis:{title:'Simulyasiya Dövrü'}, yaxis:{title:'Ehtimal (%)', range:[0,105]},
+    paper_bgcolor:'#0f172a', plot_bgcolor:'#050811', font:{color:'#cbd5e1'},
+    margin:{t:18, l:48, r:15, b:40}
   }, {responsive:true});
 }
-async function exportCSV() {
-  const payload = { cycles:+document.getElementById('cycles').value, temp:+document.getElementById('temp').value, vibration:+document.getElementById('vib').value };
-  const resp = await fetch('/api/export.csv', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)});
-  const blob = await resp.blob();
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'digital_twin_aiot_hesabat.csv'; a.click();
+
+function drawCanvas() {
+  const cvs = document.getElementById('twinCanvas');
+  const ctx = cvs.getContext('2d');
+  ctx.clearRect(0, 0, cvs.width, cvs.height);
+
+  // Shake amplitude based on vibration
+  const shake = running ? (Math.random() - 0.5) * vib * 1.1 : 0;
+  const cx = 155 + shake, cy = 138 + shake;
+
+  // Heat glow
+  const hot = Math.max(0, Math.min(1, (temp - 65) / 45));
+  const glowColor = `rgba(${Math.round(56 + 199*hot)}, ${Math.round(189 - 140*hot)}, ${Math.round(248 - 200*hot)}, 0.35)`;
+  ctx.beginPath(); ctx.arc(cx, cy, 82, 0, Math.PI*2); ctx.fillStyle = glowColor; ctx.fill();
+
+  // Turbine outer ring
+  ctx.beginPath(); ctx.arc(cx, cy, 68, 0, Math.PI*2);
+  ctx.strokeStyle = temp > 88 ? '#ef4444' : '#38bdf8'; ctx.lineWidth = 4; ctx.stroke();
+
+  // Spinning blades
+  if (running) angle += 0.06 + vib * 0.015;
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(angle);
+  for (let i = 0; i < 6; i++) {
+    ctx.rotate(Math.PI / 3);
+    ctx.fillStyle = '#cbd5e1';
+    ctx.fillRect(-5, -58, 10, 48);
+  }
+  ctx.restore();
+  ctx.beginPath(); ctx.arc(cx, cy, 14, 0, Math.PI*2); ctx.fillStyle = '#7c3aed'; ctx.fill();
+
+  // 5G link animation to Digital Twin Cloud
+  ctx.strokeStyle = '#334155'; ctx.lineWidth = 2; ctx.setLineDash([6,6]);
+  ctx.beginPath(); ctx.moveTo(235, 138); ctx.lineTo(395, 138); ctx.stroke();
+  ctx.setLineDash([]);
+  if (running) pktX = (pktX + 5) % 160;
+  ctx.beginPath(); ctx.arc(235 + pktX, 138, 6, 0, Math.PI*2); ctx.fillStyle = '#10b981'; ctx.fill();
+
+  // Digital Twin Cloud Box
+  ctx.fillStyle = '#1e293b'; ctx.strokeStyle = '#7c3aed'; ctx.lineWidth = 2;
+  ctx.fillRect(400, 75, 140, 126); ctx.strokeRect(400, 75, 140, 126);
+  ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 13px Segoe UI'; ctx.fillText('DIGITAL TWIN', 424, 102);
+  ctx.fillStyle = '#f8fafc'; ctx.font = '12px Segoe UI';
+  ctx.fillText('5G: 1.8 ms', 432, 130);
+  ctx.fillText(`Temp: ${temp.toFixed(0)}°C`, 432, 152);
+  ctx.fillText(`Vib: ${vib.toFixed(1)} mm/s`, 432, 174);
+
+  requestAnimationFrame(drawCanvas);
 }
-runTwin();
+
+async function exportCSV() {
+  const resp = await fetch('/api/export.csv', {
+    method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({history: historyData})
+  });
+  const blob = await resp.blob();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'digital_twin_simulasiya_jurnal.csv'; a.click();
+}
+
+drawCanvas();
+stepBackend();
+setInterval(() => {
+  if (!running) return;
+  cycle = cycle >= 320 ? 80 : cycle + 4;
+  temp = Math.min(110, +(temp + 0.35).toFixed(1));
+  vib = Math.min(8.5, +(vib + 0.04).toFixed(2));
+  syncSliders();
+  stepBackend();
+}, 1400);
 </script>
 </body>
 </html>
