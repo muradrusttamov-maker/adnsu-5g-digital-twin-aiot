@@ -28,7 +28,6 @@ def api_twin():
     alert_prob = float(data.get("alert_prob", 70.0))
 
     t = np.arange(1, cycles + 1)
-    # AIoT failure probability curve driven by cycle, temp, vibration
     risk_base = -5.5 + 0.022 * t + 0.032 * (temp - 65.0) + 0.42 * (vib - 2.0)
     prob = 100.0 / (1.0 + np.exp(-risk_base))
 
@@ -39,6 +38,14 @@ def api_twin():
     rng = np.random.default_rng(10)
     lat_4g = round(float(np.mean(rng.normal(42.0, 5.0, 200))), 2)
     lat_5g = round(float(np.mean(rng.normal(1.8, 0.3, 200))), 2)
+    speedup = round(lat_4g / max(0.1, lat_5g), 1)
+
+    story_steps = [
+        f"1. 5G Telemetriya: Turbindən {temp:.0f}°C və {vib:.1f} mm/s vibrasiya {lat_5g} ms gecikmə ilə ötürüldü.",
+        f"2. Rəqəmsal Əkiz: Virtual model {cycles} saatlıq iş rejimini real vaxtda sinxronlaşdırdı.",
+        f"3. AIoT Proqnozu: Cari nasazlıq ehtimalı {cur_prob}% hesablandı (Hədd: {alert_prob:.0f}%).",
+        f"4. Qərar: {'TƏCİLİ PLANLI TƏMİR! Qəza baş vermədən müdaxilə edin.' if needs_maint else f'Sistem sağlamdır — daha {rul_cycles} təhlükəsiz dövr qalıb.'}",
+    ]
 
     return jsonify({
         "cycles": t.tolist(),
@@ -49,7 +56,8 @@ def api_twin():
         "rul_cycles": rul_cycles,
         "lat_4g": lat_4g,
         "lat_5g": lat_5g,
-        "speedup": round(lat_4g / max(0.1, lat_5g), 1),
+        "speedup": speedup,
+        "story_steps": story_steps,
     })
 
 

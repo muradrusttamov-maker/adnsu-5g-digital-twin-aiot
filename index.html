@@ -9,24 +9,30 @@
   :root { --bg:#090e1a; --card:#0f172a; --card2:#1e293b; --purple:#7c3aed; --cyan:#38bdf8; --red:#ef4444; --green:#10b981; --text:#f8fafc; --muted:#94a3b8; }
   * { box-sizing:border-box; font-family:'Segoe UI',system-ui,sans-serif; }
   body { margin:0; background:var(--bg); color:var(--text); }
-  header { background:#050811; border-bottom:3px solid var(--purple); padding:16px 28px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; }
+  header { background:#050811; border-bottom:3px solid var(--purple); padding:14px 28px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; }
   header h1 { margin:0; font-size:20px; }
   header p { margin:4px 0 0; font-size:13px; color:var(--muted); }
   .badge { background:rgba(124,58,237,0.2); color:#c4b5fd; border:1px solid var(--purple); padding:6px 12px; border-radius:999px; font-size:12px; font-weight:700; }
-  .container { max-width:1280px; margin:20px auto; padding:0 20px; }
-  .warn { background:rgba(239,68,68,0.22); border:1px solid var(--red); padding:11px 16px; border-radius:10px; color:#fecaca; font-weight:700; margin-bottom:14px; display:none; }
-  .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:16px; }
+  .container { max-width:1280px; margin:18px auto; padding:0 20px; }
+  .story-bar { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:14px; }
+  @media (max-width:850px){ .story-bar{grid-template-columns:1fr 1fr;} }
+  .step-box { background:var(--card); border:1px solid #334155; border-top:3px solid var(--cyan); border-radius:10px; padding:10px 12px; font-size:12.5px; line-height:1.45; color:#e2e8f0; }
+  .warn { background:rgba(239,68,68,0.22); border:1px solid var(--red); padding:10px 16px; border-radius:10px; color:#fecaca; font-weight:700; margin-bottom:12px; display:none; }
+  .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:14px; }
   @media (max-width:760px){ .kpis{grid-template-columns:repeat(2,1fr);} }
-  .kpi { background:var(--card2); border-radius:12px; padding:14px; border-left:4px solid var(--purple); }
-  .kpi .val { font-size:23px; font-weight:800; }
-  .kpi .lbl { font-size:12px; color:var(--muted); margin-top:4px; }
-  .grid-2 { display:grid; grid-template-columns:1fr 1.45fr; gap:18px; }
+  .kpi { background:var(--card2); border-radius:12px; padding:12px 14px; border-left:4px solid var(--purple); }
+  .kpi .val { font-size:22px; font-weight:800; }
+  .kpi .lbl { font-size:12px; color:var(--muted); margin-top:3px; }
+  .grid-2 { display:grid; grid-template-columns:1fr 1.45fr; gap:16px; }
   @media (max-width:900px){ .grid-2{grid-template-columns:1fr;} }
-  .card { background:var(--card); border:1px solid #334155; border-radius:14px; padding:18px; }
-  .card h2 { margin:0 0 10px; font-size:17px; color:var(--cyan); }
-  label { display:block; font-size:13px; color:var(--muted); margin:8px 0 4px; }
-  input { background:#050811; color:#fff; border:1px solid #334155; border-radius:8px; padding:8px 10px; width:100%; font-size:13px; }
-  .btn { background:var(--purple); color:#fff; border:none; padding:10px 16px; border-radius:8px; font-weight:700; cursor:pointer; font-size:13px; }
+  .card { background:var(--card); border:1px solid #334155; border-radius:14px; padding:16px; }
+  .card h2 { margin:0 0 10px; font-size:16px; color:var(--cyan); }
+  .presets { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+  .pbtn { background:var(--card2); color:var(--text); border:1px solid #475569; padding:6px 10px; border-radius:8px; cursor:pointer; font-size:12px; font-weight:600; }
+  .pbtn.active { background:var(--purple); color:#fff; border-color:var(--purple); }
+  label { display:block; font-size:12.5px; color:var(--muted); margin:8px 0 3px; }
+  input { background:#050811; color:#fff; border:1px solid #334155; border-radius:8px; padding:7px 10px; width:100%; font-size:13px; }
+  .btn { background:var(--purple); color:#fff; border:none; padding:10px 14px; border-radius:8px; font-weight:700; cursor:pointer; font-size:13px; }
   .btn-sec { background:var(--card2); color:#fff; border:1px solid #475569; padding:9px 14px; border-radius:8px; font-weight:600; cursor:pointer; font-size:13px; }
 </style>
 </head>
@@ -36,11 +42,12 @@
     <h1>5G, Digital Twin və AIoT: Sənaye Turbini Proqnozlaşdırıcı Təmir</h1>
     <p>ADNSU • Qrup: 685.23 • Tələbə: Murad Rüstəmov • Fənn: Əşyaların İnterneti (IoT)</p>
   </div>
-  <span class="badge">5G Ultra-Low Latency + AIoT</span>
+  <span class="badge">Addım-Addım Rəqəmsal Əkiz</span>
 </header>
 
 <div class="container">
-  <div id="m-warn" class="warn">⚠️ DİQQƏT: Nasazlıq ehtimalı kritik həddi keçdi! Planlı texniki xidmət tələb olunur.</div>
+  <div class="story-bar" id="story-bar"></div>
+  <div id="m-warn" class="warn">⚠️ DİQQƏT: Nasazlıq ehtimalı kritik həddi keçdi! Qəzadan əvvəl planlı texniki xidmət tələb olunur.</div>
   <div class="kpis">
     <div class="kpi"><div class="val" id="k-prob">-</div><div class="lbl">Cari Nasazlıq Ehtimalı</div></div>
     <div class="kpi" style="border-color:var(--cyan)"><div class="val" id="k-rul">-</div><div class="lbl">Qalan Təhlükəsiz Dövr</div></div>
@@ -49,7 +56,12 @@
   </div>
   <div class="grid-2">
     <div class="card">
-      <h2>Rəqəmsal Əkiz (Digital Twin) Parametrləri</h2>
+      <h2>Addım 1: Turbin Ssenarisi və Parametrləri</h2>
+      <div class="presets">
+        <button class="pbtn" onclick="setMode(120, 68, 2.5, this)">Sağlam Turbin</button>
+        <button class="pbtn active" onclick="setMode(200, 82, 4.5, this)">Aşınma Başlanğıcı</button>
+        <button class="pbtn" onclick="setMode(280, 98, 7.2, this)">Kritik Vibrasiya</button>
+      </div>
       <label>İşləmə Dövrü (Saat): <b id="c-lbl">200</b></label>
       <input type="range" id="cycles" min="60" max="350" value="200" oninput="document.getElementById('c-lbl').innerText=this.value">
       <label>Turbin Temperaturu (°C): <b id="t-lbl">82</b></label>
@@ -58,19 +70,27 @@
       <input type="range" id="vib" min="1.0" max="9.0" step="0.2" value="4.5" oninput="document.getElementById('v-lbl').innerText=this.value">
       <label>Xəbərdarlıq Həddi (%): <b id="a-lbl">70</b></label>
       <input type="range" id="aprob" min="40" max="90" value="70" oninput="document.getElementById('a-lbl').innerText=this.value">
-      <div style="display:flex;gap:10px;margin-top:14px">
+      <div style="display:flex;gap:10px;margin-top:12px">
         <button class="btn" style="flex:1" onclick="runTwin()">AIoT Proqnozu Hesabla</button>
         <button class="btn-sec" onclick="exportCSV()">CSV İxrac</button>
       </div>
     </div>
     <div class="card">
       <h2>AIoT Nasazlıq Ehtimalı Əyrisi</h2>
-      <div id="twin-chart" style="height:360px"></div>
+      <div id="twin-chart" style="height:345px"></div>
     </div>
   </div>
 </div>
 
 <script>
+function setMode(c, t, v, btn) {
+  document.querySelectorAll('.pbtn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('cycles').value = c; document.getElementById('c-lbl').innerText = c;
+  document.getElementById('temp').value = t; document.getElementById('t-lbl').innerText = t;
+  document.getElementById('vib').value = v; document.getElementById('v-lbl').innerText = v;
+  runTwin();
+}
 async function runTwin() {
   const payload = {
     cycles: +document.getElementById('cycles').value,
@@ -82,6 +102,7 @@ async function runTwin() {
     method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)
   }).then(r=>r.json());
 
+  document.getElementById('story-bar').innerHTML = res.story_steps.map(s=>`<div class="step-box">${s}</div>`).join('');
   document.getElementById('k-prob').innerText = res.cur_prob + '%';
   document.getElementById('k-rul').innerText = res.rul_cycles + ' dövr';
   document.getElementById('k-5g').innerText = `${res.lat_5g}ms vs ${res.lat_4g}ms`;
@@ -98,7 +119,6 @@ async function runTwin() {
     margin:{t:42, l:50, r:15, b:45}
   }, {responsive:true});
 }
-
 async function exportCSV() {
   const payload = { cycles:+document.getElementById('cycles').value, temp:+document.getElementById('temp').value, vibration:+document.getElementById('vib').value };
   const resp = await fetch('/api/export.csv', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)});
